@@ -1,12 +1,38 @@
-# Zapas — Monthly Sales Forecasting and Restocking Decision Support
+# Sales Forecasting and Restocking Decision Support for Retail Store
 
-## Current scope — Topic 3
+## Current scope — VN2 dataset (from Topic 5 onwards)
 
-The current project prepares monthly sales forecasting data separately for every Store ID and Product ID. All stores, categories, raw rows and original attributes are retained. Customer reviews, sentiment analysis and complaint analysis are outside the current scope. Restocking remains future human-reviewed decision support, not automatic ordering.
+The project forecasts weekly sales for each store–product pair and uses the forecast to support restocking decisions. Restocking stays a human-reviewed suggestion, not automatic ordering. Customer reviews and sentiment analysis are out of scope.
 
-The Topic 3 submission implements data engineering (Pathway F), not model training. Later forecasting experiments are separate and are not included in this submission. The earlier proposal and Week 1/2 documents below may describe a superseded scope.
+From Topic 5, the project uses the **VN2 inventory dataset** (Vandeput, 2025, SupChains, CC BY 4.0): 599 store–product pairs, 67 stores, 297 products, 165 weeks. The earlier monthly dataset (`retail_store_inventory.csv`) is kept below for history only. The VN2 versions of the Topic 2–4 evidence were added so that Topic 5 is traceable.
 
-## Topic 3 — Data engineering pipeline
+| Topic | Evidence (VN2) |
+|---|---|
+| Topic 2 — Requirements | [docs/week2_requirements_vn2.md](docs/week2_requirements_vn2.md) |
+| Topic 3 — Data pipeline | [notebooks/week3_pipeline_vn2.ipynb](notebooks/week3_pipeline_vn2.ipynb), [data/week3_vn2_manifest.json](data/week3_vn2_manifest.json), `data/processed/vn2_prepared.csv` |
+| Topic 4 — Data quality gate | [docs/week4_data_quality_report_vn2.md](docs/week4_data_quality_report_vn2.md) — GO WITH CONDITIONS |
+| Topic 5 — Model selection | [docs/week5_model_selection_decision_record.md](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)), [notebooks/week5_model_selection.ipynb](notebooks/week5_model_selection.ipynb), [evaluation/](evaluation/) |
+
+Raw VN2 files are in `data/raw/vn2/` with their licence (`LICENSE-DATA`) and citation (`CITATION.cff`).
+
+## Topic 5 — Model selection (summary)
+
+Four candidates were compared on a 10-item private evaluation (3-week sales total per pair, origin 8 April 2024):
+
+| Candidate | Route | WAPE (10 items) | WAPE (all 599 pairs) |
+|---|---|---|---|
+| A — LightGBM 4.7.0 | Build | 24.6% | 35.1% |
+| B — statsforecast 2.1.1 CrostonOptimized | Adopt | 35.4% | 38.5% |
+| C — Rule-based baseline (seasonal moving average, from the VN2 benchmark) | Rule-based | 26.8% | 36.6% |
+| D — Chronos-Bolt (Small), pretrained, zero-shot | Adopt | 40.3% | 40.2% |
+
+Decision: **PROVISIONAL — A selected**, with C kept as the fallback. Chronos-Bolt was tested on a laptop with `notebooks/week5_chronos.ipynb`. See the MSDR for the details and limitations.
+
+**Re-run:** from the repository root, run `pip install lightgbm statsforecast`, then run `notebooks/week5_model_selection.ipynb` (about 1 minute on CPU). No API keys are needed.
+
+---
+
+## Topic 3 (earlier monthly dataset) — retained for history
 
 Zapas now prepares monthly sales by Store ID and Product ID across all stores/categories. All original rows and attributes remain available. Current scope is forecasting and restocking data preparation.
 

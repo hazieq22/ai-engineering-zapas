@@ -1,0 +1,79 @@
+{
+  "gate": "GO WITH CONDITIONS",
+  "scope": "VN2 prepared output data/processed/vn2_prepared.csv (manifest data/week3_vn2_manifest.json), public CC BY 4.0, no personal data. Conditions: exclude out-of-stock weeks, report by store format, test-week stock flags N.V. Evidence: docs/week4_data_quality_report_vn2.md",
+  "origin": "2024-04-08",
+  "horizon_weeks": 3,
+  "target_weeks": [
+    "2024-04-15",
+    "2024-04-22",
+    "2024-04-29"
+  ],
+  "seed": 42,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "statsforecast": "2.1.1",
+    "pandas": "2.3.3",
+    "numpy": "2.5.3"
+  },
+  "candidates": {
+    "C": {
+      "model_id": "Rule-based baseline (seasonal moving average)",
+      "version": "implemented from vn2_benchmark.py description (SupChains/VN2)",
+      "access_path": "local CPU",
+      "eligibility": "PASS",
+      "evidence_ref": "S03",
+      "moving_average_weeks": 13,
+      "seasonality": "ISO-week multiplicative factors from history, stockout weeks excluded"
+    },
+    "B": {
+      "model_id": "statsforecast.models.CrostonOptimized",
+      "version": "2.1.1",
+      "access_path": "local CPU",
+      "eligibility": "PASS",
+      "evidence_ref": "S02",
+      "input": "in-stock weekly sales of the pair, out-of-stock weeks removed",
+      "horizon": 3
+    },
+    "A": {
+      "model_id": "lightgbm.LGBMRegressor",
+      "version": "4.7.0",
+      "access_path": "local CPU",
+      "eligibility": "PASS",
+      "evidence_ref": "S01",
+      "parameters": {
+        "objective": "tweedie",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "verbose": -1,
+        "n_jobs": 1
+      },
+      "features": [
+        "last_1",
+        "mean_4",
+        "mean_13",
+        "mean_26",
+        "zero_share_13",
+        "oos_13",
+        "last_year_window",
+        "week_of_year",
+        "store_format"
+      ],
+      "training_rows": 28631,
+      "training_window": "104 weeks before the origin, every second week",
+      "training_source": "data/processed/vn2_prepared.csv"
+    }
+  },
+  "setup_seconds": {
+    "C": 0.038308169999993424,
+    "B": 0.0,
+    "A": 37.79630729200001
+  }
+}

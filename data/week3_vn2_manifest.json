@@ -1,0 +1,86 @@
+{
+  "pipeline": "vn2-data-pipeline-v1",
+  "created_utc": "2026-12-15T10:15:29+00:00",
+  "source": {
+    "id": "S01",
+    "name": "VN2 Inventory Planning Challenge",
+    "url": "https://github.com/SupChains/VN2",
+    "licence": "CC BY 4.0",
+    "citation": "Vandeput, N. (2025). VN2 Inventory Planning Challenge."
+  },
+  "inputs": {
+    "sales": {
+      "file": "Week 8 - 2024-06-03 - Sales.csv",
+      "sha256": "d991624e74091de36a594dc00faead9543d50d3652f0248154df09a4def79789",
+      "bytes": 407733
+    },
+    "sales_week0": {
+      "file": "Week 0 - 2024-04-08 - Sales.csv",
+      "sha256": "97093dbe57e93d07a4d29ab274ba243d205d501df90815063e1d09cf053d1055",
+      "bytes": 388149
+    },
+    "in_stock": {
+      "file": "Week 0 - In Stock.csv",
+      "sha256": "d936be3cdc3114912c0621941c5af4cf79d3aff40bf7a29e9085d66c15d8d2aa",
+      "bytes": 511077
+    },
+    "master": {
+      "file": "Week 0 - Master.csv",
+      "sha256": "10d17db1ba2eab191ea3cef448768ceecdce79cd5cee2107bc8d0cb91f6cfb78",
+      "bytes": 18365
+    },
+    "initial_state": {
+      "file": "Week 0 - 2024-04-08 - Initial State.csv",
+      "sha256": "e8a8367d198dc993e0ba878cc0ed24ab400b14d9e8b3e940d6b0a92a48724e96",
+      "bytes": 16775
+    }
+  },
+  "steps": [
+    "ingest (copy unchanged + sha256)",
+    "inspect (structure, keys, dates, values)",
+    "prepare (wide->long, join in-stock + master, flag out-of-stock, censor targets, past-only features, history flag, time split)",
+    "validate (row count, missing values, V1, V2, past-only features, time split)"
+  ],
+  "output": {
+    "file": "data/processed/vn2_prepared.csv",
+    "rows": 98835,
+    "columns": [
+      "Store",
+      "Product",
+      "week",
+      "sales",
+      "ProductGroup",
+      "Division",
+      "Department",
+      "DepartmentGroup",
+      "StoreFormat",
+      "Format",
+      "out_of_stock",
+      "target",
+      "lag_1",
+      "lag_2",
+      "lag_4",
+      "lag_52",
+      "rolling_mean_4",
+      "rolling_mean_13",
+      "week_of_year",
+      "history_weeks",
+      "short_history",
+      "split"
+    ],
+    "sha256": "97cd91b206161dd92af71ced8208cc2795b66b39202b4df98ecdc35f91a6e7fd"
+  },
+  "validation": {
+    "row count = pairs x weeks": true,
+    "no missing keys or sales": true,
+    "V1: every out-of-stock week has zero sales and no target": true,
+    "V2: week-0 history unchanged in latest file": true,
+    "features use past data only (lag_1 = previous week's target)": true,
+    "train/test split by time (test = last 8 weeks)": true
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

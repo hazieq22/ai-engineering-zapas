@@ -1,0 +1,17 @@
+{
+  "model_id": "amazon/chronos-bolt-small",
+  "revision": "772f3d25d38aec6d914c8949dab4462e2d46f5d8",
+  "load_seconds": 1.4,
+  "python": "3.11.5",
+  "packages": {
+    "chronos-forecasting": "3.0.0",
+    "torch": "2.7.1+cu118"
+  },
+  "origin": "2024-04-08",
+  "horizon_weeks": 3,
+  "WAPE_all_599": 0.4021,
+  "WAPE_format_1": 0.3703,
+  "WAPE_format_2": 0.4088,
+  "format_gap_points": 3.9,
+  "run_time_all_pairs_s": 3.4
+}
