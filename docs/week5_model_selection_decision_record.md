@@ -217,3 +217,9 @@ Chronos-Bolt (D) is not fine-tuned. Its result does not justify the extra effort
 | The Topic 4 gate or the VN2 data licence changes | Stop and redo the hard filters |
 | A newer pretrained model, or a fine-tuned Chronos-Bolt, beats A on the same items | Re-run Section 6 with it and update the decision |
 | Test-week stock flags show stockouts | Re-score without those weeks |
+
+## 10. Decision version
+
+- **Version:** 1.0, 15 December 2026. **Owner:** Hazieq Aiman Bin Hamizi (A24AI0033). **Reviewer:** not yet reviewed.
+- **Models tested:** lightgbm 4.7.0, statsforecast 2.1.1 (CrostonOptimized), rule-based baseline, and Chronos-Bolt (Small).
+- **Evaluation set:** `evaluation/week5_private_eval.json` v1.0. **Evidence:** S01–S08.

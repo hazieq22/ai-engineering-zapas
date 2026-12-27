@@ -1,0 +1,11 @@
+{
+  "version": "integration-configs-v1",
+  "changed_factor": "review_threshold",
+  "threshold_source": "evaluation/week6_backtest_pairs.csv (12 past dates; set before the 10-item run)",
+  "promoted_id": "V2",
+  "configs": [
+    {"id": "V1", "name": "No disagreement review", "review_threshold": null, "min_gap_units": 3.0},
+    {"id": "V2", "name": "Review large disagreement", "review_threshold": 0.40, "min_gap_units": 3.0},
+    {"id": "V3", "name": "Review medium and large disagreement", "review_threshold": 0.20, "min_gap_units": 3.0}
+  ]
+}

@@ -1,0 +1,4 @@
+config,threshold,held_rate,wape_held,wape_released
+V1,,0.0,,0.3831
+V2,0.4,0.0597,0.6585,0.3639
+V3,0.2,0.111,0.4224,0.3705

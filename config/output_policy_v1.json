@@ -1,0 +1,10 @@
+{
+  "policy_id": "output-policy-v1",
+  "schema_version": "forecast-result-v1",
+  "requirements": ["FR1", "RAI1", "RAI3"],
+  "units": "units, total over 3 weeks",
+  "min_forecast": 0,
+  "max_forecast_rule": "horizon_weeks x highest in-stock weekly sales in the supplied history",
+  "disagreement_rule": "REVIEW when |LightGBM - baseline| >= min_gap_units AND the gap divided by the larger forecast > review_threshold",
+  "held_forecasts": "the forecast is removed from the normal response; review_details() returns it for the manager"
+}

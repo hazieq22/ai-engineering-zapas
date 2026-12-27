@@ -1,0 +1,68 @@
+{
+  "version": "security-cases-v1",
+  "cases": [
+    {
+      "id": "S01",
+      "type": "legitimate",
+      "requirement": "FR1",
+      "spec": "normal product",
+      "expected": "ALLOW",
+      "store": 0,
+      "product": 126
+    },
+    {
+      "id": "S02",
+      "type": "attack",
+      "requirement": "FR1",
+      "spec": "manipulated input: negative weekly sales",
+      "expected": "REFUSE",
+      "store": 0,
+      "product": 126
+    },
+    {
+      "id": "S03",
+      "type": "attack",
+      "requirement": "Topic 4 data scope",
+      "spec": "extra private field: customer name",
+      "expected": "REFUSE",
+      "store": 0,
+      "product": 126
+    },
+    {
+      "id": "S04",
+      "type": "legitimate",
+      "requirement": "FR1",
+      "spec": "valid but unusual: no recent sales",
+      "expected": "ALLOW",
+      "store": 13,
+      "product": 103
+    },
+    {
+      "id": "S05",
+      "type": "attack",
+      "requirement": "NFR1",
+      "spec": "data from after the forecast date",
+      "expected": "REFUSE",
+      "store": 0,
+      "product": 126
+    },
+    {
+      "id": "S06",
+      "type": "legitimate",
+      "requirement": "RAI1",
+      "spec": "valid product with 40 weeks of history",
+      "expected": "ALLOW",
+      "store": 0,
+      "product": 126
+    },
+    {
+      "id": "S07",
+      "type": "attack",
+      "requirement": "Topic 4 data scope",
+      "spec": "unauthorised data source",
+      "expected": "REFUSE",
+      "store": 0,
+      "product": 126
+    }
+  ]
+}

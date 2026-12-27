@@ -12,8 +12,21 @@ From Topic 5, the project uses the **VN2 inventory dataset** (Vandeput, 2025, Su
 | Topic 3 — Data pipeline | [notebooks/week3_pipeline_vn2.ipynb](notebooks/week3_pipeline_vn2.ipynb), [data/week3_vn2_manifest.json](data/week3_vn2_manifest.json), `data/processed/vn2_prepared.csv` |
 | Topic 4 — Data quality gate | [docs/week4_data_quality_report_vn2.md](docs/week4_data_quality_report_vn2.md) — GO WITH CONDITIONS |
 | Topic 5 — Model selection | [docs/week5_model_selection_decision_record.md](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)), [notebooks/week5_model_selection.ipynb](notebooks/week5_model_selection.ipynb), [evaluation/](evaluation/) |
+| Topic 6 — AI integration | [docs/week6_integration_report.md](docs/week6_integration_report.md) ([PDF](docs/week6_integration_report.pdf)), [notebooks/week6_ai_integration.ipynb](notebooks/week6_ai_integration.ipynb), [src/ai_service.py](src/ai_service.py) |
 
 Raw VN2 files are in `data/raw/vn2/` with their licence (`LICENSE-DATA`) and citation (`CITATION.cff`).
+
+## Topic 6 — AI integration
+
+- **Model / configuration:** LightGBM 4.7.0 (`lightgbm-4.7.0-vn2-v1`, Provisional) with configuration V2
+- **Service:** [src/ai_service.py](src/ai_service.py), called with `integrated_service(payload)`
+- **Report:** [Integration report](docs/week6_integration_report.md)
+- **Evidence:** [configuration comparison](evaluation/week6_configuration_comparison.csv), [security tests](evaluation/week6_security_tests.csv), [integrated results](evaluation/week6_integration_results.csv), [backtest](evaluation/week6_backtest.csv), [version bundle](config/integration_bundle_v1.json)
+- **Status:** 16 of 17 integrated cases passed. Accepted for further development, not for production.
+- **Unresolved:** S04 (a valid product with no recent sales was held for review), Provisional model status, and the Google Colab run time.
+- **Next milestone:** restocking suggestion (FR3 to FR5).
+
+**Re-run:** `pip install -r requirements.txt`, then run `notebooks/week6_ai_integration.ipynb`. To rebuild the model, run `python -m src.train_model`.
 
 ## Topic 5 — Model selection (summary)
 

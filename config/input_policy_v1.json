@@ -1,0 +1,21 @@
+{
+  "policy_id": "input-policy-v1",
+  "requirements": ["FR1", "FR2", "NFR4", "RAI1"],
+  "authorised_sources": ["VN2"],
+  "source_manifest": "data/week3_vn2_manifest.json",
+  "payload_fields": ["source_id", "store", "product", "origin_date", "horizon_weeks", "history"],
+  "history_fields": ["week", "sales", "out_of_stock"],
+  "horizon_weeks": 3,
+  "model_data_cutoff": "2024-04-08",
+  "max_weeks_after_cutoff": 8,
+  "min_history_weeks": 13,
+  "short_history_weeks": 52,
+  "max_history_weeks": 520,
+  "max_plausible_weekly_sales": 1000,
+  "extra_fields": "REFUSE",
+  "stockout_weeks": "kept in the record, but their sales are treated as missing, not zero",
+  "failure_actions": {
+    "REFUSE": "invalid, unauthorised or future data; the model is not called",
+    "REVIEW": "valid but not safe to forecast automatically; the model is not called"
+  }
+}

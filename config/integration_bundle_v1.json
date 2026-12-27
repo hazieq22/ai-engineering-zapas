@@ -1,0 +1,63 @@
+{
+  "bundle_id": "integration-bundle-v1",
+  "date": "2026-12-27",
+  "owner": "Hazieq Aiman Bin Hamizi (A24AI0033)",
+  "change_reason": "First integrated service. Saves the Topic 5 model as a file and adds input checks, output checks and the review rule.",
+  "model": {
+    "id": "lightgbm-4.7.0-vn2-v1",
+    "access_path": "local CPU",
+    "msdr": "docs/week5_model_selection_decision_record.md",
+    "msdr_status": "PROVISIONAL",
+    "settings": "evaluation/week5_run_config.json"
+  },
+  "promoted_configuration": {
+    "id": "V2",
+    "name": "Review large disagreement",
+    "review_threshold": 0.4,
+    "min_gap_units": 3.0
+  },
+  "schema": "forecast-result-v1 (ForecastResult in src/ai_service.py)",
+  "data_gate": "GO WITH CONDITIONS",
+  "test_set": "week5_private_eval.json v1.0; metric: absolute error, WAPE",
+  "security_specification": "security-cases-v1",
+  "runtime": {
+    "python": "3.13.18",
+    "packages": {
+      "lightgbm": "4.7.0",
+      "pydantic": "2.13.5",
+      "pandas": "2.3.3",
+      "numpy": "2.5.3"
+    }
+  },
+  "files": {
+    "model": {
+      "models/lightgbm_vn2_v1.txt": "0fa595acb2563ccca69864b9861c42e752eb1ee8b9f183401d334403df3098ac",
+      "models/reference_v1.json": "8317a50668b4242b5633e8fb3ebfb87a2b0853935ffe9b5d4cc7ecdba859ac55"
+    },
+    "service": {
+      "src/ai_service.py": "d4e3ae3fab408bf9c1f2e9c7abacf24551aabcfb169a493c42a85bfa5253c3e0",
+      "src/train_model.py": "00bb9eddfd7f89aa84a92c4d2f4aab8a8418fc163e72771022caa9a042b5dbe5",
+      "src/week6_backtest.py": "f33094cc03400b8b6dff0746c6c912d539887b6d4c01e61d892065f05f7423d6"
+    },
+    "configuration": {
+      "config/integration_configs_v1.json": "bcb5867aca568d85a9d9d23bb369daa266c1807b78bd4bf1ea214984ee65d870"
+    },
+    "policies": {
+      "config/input_policy_v1.json": "3023804d483cdf659bdfecb52eb96e7cc6b33b9c5667f0ccca9e9a64a41c20b7",
+      "config/output_policy_v1.json": "2fb05feea214b8cac2f0a5f1b2ca9118e827a21014e947ee667af39cab299426"
+    },
+    "data": {
+      "data/week3_vn2_manifest.json": "a7f4c768dd9450066b2b090590487cbec9cae9790fea59b814ffa05e5f54a5b4",
+      "data/processed/vn2_prepared.csv": "97cd91b206161dd92af71ced8208cc2795b66b39202b4df98ecdc35f91a6e7fd"
+    },
+    "evaluation": {
+      "evaluation/week5_private_eval.json": "d5cd9c04da9d85ac8d13e25383498b7741881f0d55317fb6eff3dfe5c8ccc1c8",
+      "evaluation/week6_security_cases.json": "3abfeb1d1794a37073664bb94b22fcdfdfa4f732e3a1460968653b9bd2387ffd",
+      "evaluation/week6_configuration_comparison.csv": "f262ac9c8f1d43746f53e231d6cb652a2198e81834c5ef80e8c5bba4b4c1bac3",
+      "evaluation/week6_security_tests.csv": "f41172192b8a130715475a1c72711c368c31bbc0cbdfdcae0ee45b1d8c70a3d0",
+      "evaluation/week6_integration_results.csv": "1cfcbcb5acb94073a50f9b4cb582e47f8b597acc0357cd4f00207c75c68dac1f",
+      "evaluation/week6_control_tests.csv": "dbb6d69dcfe460d6be10d3d58d5e5003a7845f6fd25797ca8133c2e879bd489a",
+      "evaluation/week6_backtest.csv": "316a522ffe52409782d02b3c0faf171486894f50d65f30fc2b9e8fffc8479948"
+    }
+  }
+}

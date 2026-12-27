@@ -1,0 +1,13 @@
+{
+  "pairs": 599,
+  "released": 590,
+  "held": 9,
+  "wape_all": 0.3512,
+  "wape_released": 0.3485,
+  "wape_held": 0.6703,
+  "wape_format_1": 0.4131,
+  "wape_format_2": 0.3355,
+  "format_gap_points": 7.8,
+  "mean_run_seconds": 2.14,
+  "repeat_runs_identical": true
+}
