@@ -1,0 +1,27 @@
+{
+  "policy_id": "restock-policy-v1",
+  "requirements": [
+    "FR3",
+    "FR4",
+    "FR5",
+    "NFR2",
+    "RAI3"
+  ],
+  "formula": "order = week 3 forecast + safety buffer - stock left when the order arrives, rounded up, never below zero",
+  "rule": "proposed",
+  "buffer_days": 8,
+  "tested_options": "proposed rule with 0, 4, 7, 8 and 9 days; simple rule with 7 and 8 days",
+  "promotion_evidence": "evaluation/week7_buffer_comparison.csv",
+  "stock_fields": [
+    "as_of",
+    "on_hand",
+    "incoming_week_1",
+    "incoming_week_2"
+  ],
+  "max_plausible_stock": 10000,
+  "failure_actions": {
+    "REFUSE": "stock data is missing, invalid or not from the forecast date; the model is not called",
+    "REVIEW": "stock value is implausibly high, or V1 holds the forecast; no quantity is suggested"
+  },
+  "approval": "every quantity is a suggestion; the store manager must approve it"
+}

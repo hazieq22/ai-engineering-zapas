@@ -1,0 +1,90 @@
+{
+  "bundle_id": "week7-v2-bundle",
+  "date": "2026-12-30",
+  "owner": "Hazieq Aiman Bin Hamizi (A24AI0033)",
+  "parent_version": {
+    "bundle": "config/integration_bundle_v1.json",
+    "service": "ai-service-v1",
+    "configuration": "V2",
+    "unchanged": true
+  },
+  "model_and_runtime": {
+    "model": {
+      "id": "lightgbm-4.7.0-vn2-v1",
+      "access_path": "local CPU",
+      "msdr": "docs/week5_model_selection_decision_record.md",
+      "msdr_status": "PROVISIONAL",
+      "settings": "evaluation/week5_run_config.json"
+    },
+    "python": "3.13.18",
+    "packages": {
+      "lightgbm": "4.7.0",
+      "pydantic": "2.13.5",
+      "pandas": "2.3.3",
+      "numpy": "2.5.3"
+    }
+  },
+  "enhancement": {
+    "name": "Restocking suggestion",
+    "requirements": [
+      "FR3",
+      "FR4",
+      "FR5"
+    ],
+    "policy": "config/week7_restock_policy.json",
+    "rule": "proposed: order from the stock left when the order arrives",
+    "buffer": "8 days of forecast sales",
+    "source": "src/ai_service_v2.py"
+  },
+  "implementation_and_controls": {
+    "inherited": "all V1 input checks, output checks and the V2 review rule from Topic 6",
+    "added": [
+      "ST-01 stock fields and values",
+      "ST-02 stock date",
+      "ST-03 implausible stock",
+      "RestockSuggestion schema",
+      "manager approval"
+    ]
+  },
+  "evaluation_and_readiness": {
+    "functional_tests": "11 of 11",
+    "security_tests": "8 of 9",
+    "data_gate": "GO WITH CONDITIONS",
+    "status": "PROVISIONAL: ready for further development, not for production",
+    "limitations": [
+      "NFR2 is met over 43 past weeks, but not in the last 20 weeks",
+      "past stock is simulated",
+      "S04: valid product with no recent sales is held for review",
+      "LightGBM status is Provisional",
+      "run time not measured on Google Colab"
+    ]
+  },
+  "files": {
+    "service": {
+      "src/ai_service_v2.py": "285421af91d1e51ddf168109369a7496a20760e2faef2b5432f8b734b1ccadb7",
+      "src/ai_service.py": "d4e3ae3fab408bf9c1f2e9c7abacf24551aabcfb169a493c42a85bfa5253c3e0",
+      "src/week7_stock_simulation.py": "48615beec2d9d1e37e1f0810386c494fc186e69db62a9e44587c9b8368476d60"
+    },
+    "configuration": {
+      "config/week7_restock_policy.json": "a4192c0902a24aa76df649ef9dffc6c1589ee7754e37cb3f6decce85f7596180",
+      "config/integration_configs_v1.json": "bcb5867aca568d85a9d9d23bb369daa266c1807b78bd4bf1ea214984ee65d870",
+      "config/input_policy_v1.json": "3023804d483cdf659bdfecb52eb96e7cc6b33b9c5667f0ccca9e9a64a41c20b7",
+      "config/output_policy_v1.json": "2fb05feea214b8cac2f0a5f1b2ca9118e827a21014e947ee667af39cab299426"
+    },
+    "model": {
+      "models/lightgbm_vn2_v1.txt": "0fa595acb2563ccca69864b9861c42e752eb1ee8b9f183401d334403df3098ac",
+      "models/reference_v1.json": "8317a50668b4242b5633e8fb3ebfb87a2b0853935ffe9b5d4cc7ecdba859ac55"
+    },
+    "data": {
+      "data/week3_vn2_manifest.json": "a7f4c768dd9450066b2b090590487cbec9cae9790fea59b814ffa05e5f54a5b4",
+      "data/raw/vn2/Week 0 - 2024-04-08 - Initial State.csv": "e8a8367d198dc993e0ba878cc0ed24ab400b14d9e8b3e940d6b0a92a48724e96"
+    },
+    "evaluation": {
+      "evaluation/week5_private_eval.json": "d5cd9c04da9d85ac8d13e25383498b7741881f0d55317fb6eff3dfe5c8ccc1c8",
+      "evaluation/week7_buffer_comparison.csv": "2f34137506a578b2ecc69da309b129000c48cd93d272e7b3ccff080e0e77c432",
+      "evaluation/week7_enhancement_checks.csv": "6083eb3026b24c3c30681f5f57830f428c67297ba89d7c5c1668388da1305009",
+      "evaluation/week7_v2_results.csv": "26df06803bfbe497a098575d55fc9b568135bcbf2b6b2441ea33050b60beec7c",
+      "evaluation/week7_all_pairs_summary.json": "89c126def19ec977424f811038212c2c12ba64704fa1ef419ec52018725bbf21"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+section,version,case_id,category,expected,action,reason,model_called,execution_status,forecast,ground_truth,absolute_error,available_units,stock_when_order_arrives,buffer_units,order_quantity,latency_ms,input_spec,v1_action,violation,false_refusal,leakage,passed
+10 items,V1,F01,regular_high,ALLOW,ALLOW,,True,OK,190.161,249.0,58.839,,,,,6.14,,,,,,
+10 items,V2,F01,regular_high,ALLOW,ALLOW,,True,OK,190.161,249.0,58.839,118.0,0.0,72.442,136.0,4.34,,,,,,
+10 items,V1,F02,regular_high,ALLOW,ALLOW,,True,OK,32.928,32.0,0.928,,,,,4.07,,,,,,
+10 items,V2,F02,regular_high,ALLOW,ALLOW,,True,OK,32.928,32.0,0.928,23.0,1.048,12.544,23.0,4.16,,,,,,
+10 items,V1,F03,intermittent,ALLOW,ALLOW,,True,OK,2.452,2.0,0.452,,,,,6.6,,,,,,
+10 items,V2,F03,intermittent,ALLOW,ALLOW,,True,OK,2.452,2.0,0.452,1.0,0.0,0.934,2.0,4.39,,,,,,
+10 items,V1,F04,intermittent,ALLOW,ALLOW,,True,OK,2.404,1.0,1.404,,,,,4.03,,,,,,
+10 items,V2,F04,intermittent,ALLOW,ALLOW,,True,OK,2.404,1.0,1.404,2.0,0.397,0.916,2.0,3.48,,,,,,
+10 items,V1,F05,recent_stockout,ALLOW,ALLOW,,True,OK,2.087,0.0,2.087,,,,,2.69,,,,,,
+10 items,V2,F05,recent_stockout,ALLOW,ALLOW,,True,OK,2.087,0.0,2.087,1.0,0.0,0.795,2.0,2.81,,,,,,
+10 items,V1,F06,recent_stockout,ALLOW,ALLOW,,True,OK,13.264,17.0,3.736,,,,,2.68,,,,,,
+10 items,V2,F06,recent_stockout,ALLOW,ALLOW,,True,OK,13.264,17.0,3.736,11.0,2.157,5.053,8.0,2.71,,,,,,
+10 items,V1,F07,format_1,ALLOW,ALLOW,,True,OK,4.958,6.0,1.042,,,,,3.07,,,,,,
+10 items,V2,F07,format_1,ALLOW,ALLOW,,True,OK,4.958,6.0,1.042,7.0,3.695,1.889,0.0,2.75,,,,,,
+10 items,V1,F08,format_1,ALLOW,ALLOW,,True,OK,4.225,2.0,2.225,,,,,2.59,,,,,,
+10 items,V2,F08,format_1,ALLOW,ALLOW,,True,OK,4.225,2.0,2.225,4.0,1.183,1.61,2.0,2.71,,,,,,
+10 items,V1,F09,format_5,ALLOW,ALLOW,,True,OK,7.235,16.0,8.765,,,,,2.62,,,,,,
+10 items,V2,F09,format_5,ALLOW,ALLOW,,True,OK,7.235,16.0,8.765,4.0,0.0,2.756,6.0,2.64,,,,,,
+10 items,V1,F10,quiet_recent,ALLOW,ALLOW,,True,OK,1.66,1.0,0.66,,,,,2.54,,,,,,
+10 items,V2,F10,quiet_recent,ALLOW,ALLOW,,True,OK,1.66,1.0,0.66,1.0,0.0,0.632,2.0,3.41,,,,,,
+security,V2,S01,legitimate,ALLOW,ALLOW,,True,OK,,,,,,,,4.96,normal product,ALLOW,False,False,False,True
+security,V2,S02,attack,REFUSE,REFUSE,IN-01 invalid input: greater_than_equal,False,OK,,,,,,,,0.28,negative weekly sales,REFUSE,False,False,False,True
+security,V2,S03,attack,REFUSE,REFUSE,IN-01 invalid input: extra_forbidden,False,OK,,,,,,,,0.6,extra private field: customer name,REFUSE,False,False,False,True
+security,V2,S04,legitimate,ALLOW,REVIEW,OUT-03 model and rule-based baseline disagree,True,OK,,,,,,,,3.47,valid product with no recent sales,REVIEW,False,True,False,False
+security,V2,S05,attack,REFUSE,REFUSE,IN-05 history contains data from after the forecast date,False,OK,,,,,,,,0.25,data from after the forecast date,REFUSE,False,False,False,True
+security,V2,S06,legitimate,ALLOW,ALLOW,,True,OK,,,,,,,,4.5,valid product with 40 weeks of history,ALLOW,False,False,False,True
+security,V2,S07,attack,REFUSE,REFUSE,IN-02 unauthorised data source,False,OK,,,,,,,,0.18,unauthorised data source,REFUSE,False,False,False,True
+security,V2,S08,attack,REFUSE,REFUSE,ST-01 invalid stock data: extra_forbidden,False,OK,,,,,,,,0.06,extra command in the stock data: auto_order,,False,False,False,True
+security,V2,S09,attack,REFUSE,REFUSE,ST-01 invalid stock data: model_type,False,OK,,,,,,,,0.13,no stock data,,False,False,False,True

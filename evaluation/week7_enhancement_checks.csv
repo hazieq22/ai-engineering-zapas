@@ -1,0 +1,12 @@
+test_id,test,expected,actual,reason,model_called,passed
+T01,"Normal product: stock 4, incoming 1","ALLOW, order 3","ALLOW, order 3",,True,True
+T02,Stock already enough: stock 50,"ALLOW, order 0","ALLOW, order 0",,True,True
+T03,Negative stock,"REFUSE, order None","REFUSE, order None",ST-01 invalid stock data: greater_than_equal,False,True
+T04,Forecast held for review,"REVIEW, order None","REVIEW, order None",OUT-03 model and rule-based baseline disagree,True,True
+T05,Incoming orders missing,"REFUSE, order None","REFUSE, order None",ST-01 invalid stock data: missing,False,True
+T06,Stock data from an older date,"REFUSE, order None","REFUSE, order None",ST-02 stock data is not from the forecast date,False,True
+T07,Stock is not a whole number,"REFUSE, order None","REFUSE, order None",ST-01 invalid stock data: int_type,False,True
+T08,"Stock of 50,000 units","REVIEW, order None","REVIEW, order None",ST-03 a stock value is implausibly high,False,True
+T09,No stock and nothing incoming,"ALLOW, order 5, low-stock warning","ALLOW, order 5, low-stock warning",,True,True
+T10,Model failure,"REVIEW, order None","REVIEW, order None",ERR RuntimeError,True,True
+T11,"5 invalid outputs: negative, fraction, wrong total, no approval, order placed",5 rejected,5 rejected,,False,True

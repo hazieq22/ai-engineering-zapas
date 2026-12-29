@@ -1,0 +1,18 @@
+{
+  "pairs": 599,
+  "actions": {
+    "ALLOW": 590,
+    "REVIEW": 9
+  },
+  "suggestions": 590,
+  "whole_and_not_negative": 590,
+  "zero_orders": 15,
+  "total_units": 4020,
+  "low_stock_warnings": 237,
+  "fill_week3_without_order": 0.2394,
+  "fill_week3_with_order": 0.9569,
+  "leftover_weeks_after_week3": 1.61,
+  "orders_placed_automatically": 0,
+  "mean_run_seconds": 1.86,
+  "repeat_runs_identical": true
+}

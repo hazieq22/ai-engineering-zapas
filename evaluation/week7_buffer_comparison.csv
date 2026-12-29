@@ -1,0 +1,36 @@
+rule,buffer_days,period,product_weeks,fill_rate,leftover_weeks,meets_nfr2
+proposed,0,all 43 weeks,25993,0.7746,0.84,False
+proposed,0,"tuning, first 23 weeks",13553,0.7636,0.66,False
+proposed,0,"check, last 20 weeks",12440,0.7858,1.03,False
+proposed,0,"all, StoreFormat 1",3613,0.8076,0.79,False
+proposed,0,"all, StoreFormat 2",22251,0.765,0.86,False
+proposed,4,all 43 weeks,25993,0.8597,1.38,False
+proposed,4,"tuning, first 23 weeks",13553,0.8514,1.1,False
+proposed,4,"check, last 20 weeks",12440,0.8682,1.67,False
+proposed,4,"all, StoreFormat 1",3613,0.8896,1.32,False
+proposed,4,"all, StoreFormat 2",22251,0.8511,1.4,False
+proposed,7,all 43 weeks,25993,0.897,1.84,False
+proposed,7,"tuning, first 23 weeks",13553,0.8902,1.48,False
+proposed,7,"check, last 20 weeks",12440,0.904,2.2,False
+proposed,7,"all, StoreFormat 1",3613,0.9243,1.76,True
+proposed,7,"all, StoreFormat 2",22251,0.8891,1.86,False
+proposed,8,all 43 weeks,25993,0.9069,1.99,True
+proposed,8,"tuning, first 23 weeks",13553,0.9006,1.61,True
+proposed,8,"check, last 20 weeks",12440,0.9134,2.38,False
+proposed,8,"all, StoreFormat 1",3613,0.9335,1.92,True
+proposed,8,"all, StoreFormat 2",22251,0.8991,2.02,False
+proposed,9,all 43 weeks,25993,0.9158,2.15,False
+proposed,9,"tuning, first 23 weeks",13553,0.9103,1.74,True
+proposed,9,"check, last 20 weeks",12440,0.9215,2.56,False
+proposed,9,"all, StoreFormat 1",3613,0.9407,2.06,False
+proposed,9,"all, StoreFormat 2",22251,0.9086,2.18,False
+simple,7,all 43 weeks,25993,0.902,1.95,True
+simple,7,"tuning, first 23 weeks",13553,0.8944,1.56,False
+simple,7,"check, last 20 weeks",12440,0.9097,2.34,False
+simple,7,"all, StoreFormat 1",3613,0.9278,1.85,True
+simple,7,"all, StoreFormat 2",22251,0.8943,1.98,False
+simple,8,all 43 weeks,25993,0.9112,2.09,False
+simple,8,"tuning, first 23 weeks",13553,0.9041,1.68,True
+simple,8,"check, last 20 weeks",12440,0.9185,2.51,False
+simple,8,"all, StoreFormat 1",3613,0.9366,1.99,True
+simple,8,"all, StoreFormat 2",22251,0.9037,2.13,False

@@ -13,8 +13,21 @@ From Topic 5, the project uses the **VN2 inventory dataset** (Vandeput, 2025, Su
 | Topic 4 — Data quality gate | [docs/week4_data_quality_report_vn2.md](docs/week4_data_quality_report_vn2.md) — GO WITH CONDITIONS |
 | Topic 5 — Model selection | [docs/week5_model_selection_decision_record.md](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)), [notebooks/week5_model_selection.ipynb](notebooks/week5_model_selection.ipynb), [evaluation/](evaluation/) |
 | Topic 6 — AI integration | [docs/week6_integration_report.md](docs/week6_integration_report.md) ([PDF](docs/week6_integration_report.pdf)), [notebooks/week6_ai_integration.ipynb](notebooks/week6_ai_integration.ipynb), [src/ai_service.py](src/ai_service.py) |
+| Topic 7 — AI enhancement (V2) | [docs/week7_v2_report.md](docs/week7_v2_report.md) ([PDF](docs/week7_v2_report.pdf)), [notebooks/week7_ai_enhancement.ipynb](notebooks/week7_ai_enhancement.ipynb), [src/ai_service_v2.py](src/ai_service_v2.py) |
 
 Raw VN2 files are in `data/raw/vn2/` with their licence (`LICENSE-DATA`) and citation (`CITATION.cff`).
+
+## Topic 7 — AI enhancement (V2)
+
+- **Enhancement:** restocking suggestion. V2 estimates the stock left when a new order arrives, then suggests an order quantity with a safety buffer of 8 days (FR3 to FR5). The manager approves every order.
+- **Service:** [src/ai_service_v2.py](src/ai_service_v2.py), called with `integrated_service_v2(payload)`. V1 is unchanged.
+- **Evidence:** [functional tests](evaluation/week7_enhancement_checks.csv) (11 of 11 passed), [V1 and V2 results](evaluation/week7_v2_results.csv) (S01 to S09: 8 of 9 passed), [buffer comparison](evaluation/week7_buffer_comparison.csv), [version record](config/week7_v2_bundle.json)
+- **Result:** WAPE is unchanged at 24.6% on the 10 items. In the 43-week stock simulation, the fill rate is 90.7% and leftover stock is 1.99 weeks.
+- **Status:** Provisional. Ready for further development, not for production.
+- **Unresolved:** NFR2 is not met in every month (peak season, and January to April), S04, and the Google Colab run time.
+- **Next milestone:** formal evaluation (Topic 8) on the unused weeks from 6 May to 3 June 2024.
+
+**Re-run:** `pip install -r requirements.txt`, then run `notebooks/week7_ai_enhancement.ipynb`. To repeat the simulation, run `python -m src.week7_stock_simulation`.
 
 ## Topic 6 — AI integration
 
@@ -24,7 +37,7 @@ Raw VN2 files are in `data/raw/vn2/` with their licence (`LICENSE-DATA`) and cit
 - **Evidence:** [configuration comparison](evaluation/week6_configuration_comparison.csv), [security tests](evaluation/week6_security_tests.csv), [integrated results](evaluation/week6_integration_results.csv), [backtest](evaluation/week6_backtest.csv), [version bundle](config/integration_bundle_v1.json)
 - **Status:** 16 of 17 integrated cases passed. Accepted for further development, not for production.
 - **Unresolved:** S04 (a valid product with no recent sales was held for review), Provisional model status, and the Google Colab run time.
-- **Next milestone:** restocking suggestion (FR3 to FR5).
+- **Next milestone:** restocking suggestion (FR3 to FR5), completed in Topic 7.
 
 **Re-run:** `pip install -r requirements.txt`, then run `notebooks/week6_ai_integration.ipynb`. To rebuild the model, run `python -m src.train_model`.
 
